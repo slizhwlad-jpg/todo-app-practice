@@ -1,0 +1,28 @@
+//- tasks.pug — сторінка списку справ. Успадковує базовий макет layout.pug.
+extends layout.pug
+
+block title
+  = title
+
+block content
+  header
+    h1= title
+    p Усього задач: #{tasks.length} · виконано: #{done}
+
+  //- Цикл each проходить по масиву, переданому з server.js
+  ul
+    each task in tasks
+      li
+        span.id ##{task.id}
+        //- Умова if: виконані задачі показуємо закресленими
+        if task.completed
+          span.done= task.title
+          span.badge.badge-done Виконано
+        else
+          span= task.title
+          span.badge.badge-todo В роботі
+    else
+      li Список порожній — задач немає.
+
+  footer
+    | Дані оновлюються через API: GET, POST /api/tasks, PUT, DELETE /api/tasks/:id
