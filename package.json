@@ -1,0 +1,16 @@
+{
+  "name": "todo-app-practice",
+  "version": "1.0.0",
+  "description": "Практична робота 5: To-Do List на Express.js з шаблонізатором Pug",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "Сліж Владислав",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0",
+    "pug": "^3.0.4"
+  }
+}
